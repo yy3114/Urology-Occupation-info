@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>泌尿系統職業健康單頁指南</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 設定字體為 Inter 及繁體中文常用的字型 */
+        body {
+            font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #e6e9ee; /* 模仿原圖的淡藍灰色背景 */
+            min-height: 100vh;
+        }
+        .card {
+            /* 模仿原圖卡片的圓角和陰影效果 */
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+        .cta-button {
+            /* 模仿原圖底部的綠色按鈕樣式 */
+            background-color: #79c882;
+            color: white;
+            transition: background-color 0.2s;
+            border-radius: 0 0 0.5rem 0.5rem; 
+        }
+        .cta-button:hover {
+            background-color: #5bbd69;
+        }
+        /* 隱藏水平滾動條，但保留滾動功能 (僅針對卡片容器) */
+        #cover-page::-webkit-scrollbar {
+            display: none;
+        }
+        #cover-page {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        /* Modal 樣式 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: none; /* 預設隱藏 */
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+        }
+        .modal-content {
+            background-color: white;
+            border-radius: 1rem;
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            position: relative;
+            animation: fadeIn 0.3s ease-out;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            width: 700px; /* 設置一個最大寬度 */
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .close-button {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #e6e9ee;
+            border-radius: 50%;
+            width: 2.5rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .close-button:hover {
+            background-color: #d1d6df;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <header id="header-section" class="text-center mb-10 mt-4 sm:mt-8">
+            <p class="text-xl font-medium text-gray-700">職業健康資訊</p>
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-800 mt-2">
+                泌尿系統職業病風險
+            </h1>
+            <p class="text-lg text-gray-500 mt-3">
+                點擊下方卡片，以彈出視窗閱讀詳細內容。
+            </p>
+        </header>
+
+        <section id="cover-page" class="flex overflow-x-auto gap-3 pb-4 mb-12 justify-center">
+
+            <!-- Card 1: 職業性膀胱癌 (化學暴露) -->
+            <div class="card bg-white rounded-xl overflow-hidden flex flex-col flex-shrink-0 w-[120px]" data-section-id="section-1" onclick="openModal('section-1')">
+                <div class="h-24 flex items-center justify-center bg-red-100 p-2 overflow-hidden">
+                    <img src="https://i.postimg.cc/sfS7rKsN/1764164459000.png" 
+                         alt="膀胱癌症風險圖示" 
+                         class="max-h-full max-w-full object-contain"
+                         onerror="this.onerror=null; this.src='https://placehold.co/120x96/fca5a5/dc2626?text=Image';" />
+                </div>
+                <div class="p-2 flex flex-col flex-grow">
+                    <h3 class="text-sm font-bold text-gray-800 mb-1 text-center flex-grow">
+                        職業性膀胱癌
+                    </h3>
+                    <p class="text-[10px] text-gray-500 text-center">
+                        <span class="font-medium text-red-600">暴露物：</span>芳香胺類。
+                    </p>
+                </div>
+                <div class="cta-button w-full p-1.5 font-semibold text-center text-xs flex items-center justify-center">
+                    閱讀
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 ml-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Card 2: 重金屬中毒與腎臟毒性 (已更新圖片) -->
+            <div class="card bg-white rounded-xl overflow-hidden flex flex-col flex-shrink-0 w-[120px]" data-section-id="section-2" onclick="openModal('section-2')">
+                <div class="h-24 flex items-center justify-center bg-yellow-100 p-2 overflow-hidden">
+                    <img src="https://i.postimg.cc/hjtyYwkQ/1764164512186.png" 
+                         alt="重金屬毒性圖示" 
+                         class="max-h-full max-w-full object-contain"
+                         onerror="this.onerror=null; this.src='https://placehold.co/120x96/fcd34d/b45309?text=Image';" />
+                </div>
+                <div class="p-2 flex flex-col flex-grow">
+                    <h3 class="text-sm font-bold text-gray-800 mb-1 text-center flex-grow">
+                            重金屬與腎臟毒性
+                        </h3>
+                    <p class="text-[10px] text-gray-500 text-center">
+                        <span class="font-medium text-yellow-600">暴露物：</span>鎘、鉛、汞。
+                    </p>
+                </div>
+                <div class="cta-button w-full p-1.5 font-semibold text-center text-xs flex items-center justify-center">
+                    閱讀
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 ml-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Card 3: 環境與習慣因素 (已更新圖片) -->
+            <div class="card bg-white rounded-xl overflow-hidden flex flex-col flex-shrink-0 w-[120px]" data-section-id="section-3" onclick="openModal('section-3')">
+                <div class="h-24 flex items-center justify-center bg-blue-100 p-2 overflow-hidden">
+                    <img src="https://i.postimg.cc/5ycPt0Hz/1764164635111.png" 
+                         alt="環境與習慣因素圖示" 
+                         class="max-h-full max-w-full object-contain"
+                         onerror="this.onerror=null; this.src='https://placehold.co/120x96/93c5fd/1d4ed8?text=Image';" />
+                </div>
+                <div class="p-2 flex flex-col flex-grow">
+                    <h3 class="text-sm font-bold text-gray-800 mb-1 text-center flex-grow">
+                        環境與習慣因素
+                    </h3>
+                    <p class="text-[10px] text-gray-500 text-center">
+                        <span class="font-medium text-blue-600">因素：</span>脫水、久坐、憋尿。
+                    </p>
+                </div>
+                <div class="cta-button w-full p-1.5 font-semibold text-center text-xs flex items-center justify-center">
+                    閱讀
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 ml-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                </div>
+            </div>
+
+        </section> <!-- 封面內容 / 快速導覽區 End -->
+        
+        <!-- 隱藏的詳細內容儲存區 -->
+        <div id="content-storage" class="hidden">
+            
+            <!-- 1. 職業性膀胱癌 詳細內容 -->
+            <div id="content-section-1">
+                <h2 class="text-3xl font-bold text-red-700 mb-4 border-b pb-2">職業性膀胱癌：化學暴露的長期風險</h2>
+                <div class="text-gray-700 leading-relaxed space-y-4">
+                    <p class="text-lg font-semibold text-red-600 mb-3">主要致癌物與機制</p>
+                    <p>
+                        泌尿系統中最具代表性的職業病是<strong>膀胱移行上皮細胞癌（TCC）</strong>。主要致癌物為<strong>芳香胺類化合物（Aromatic Amines）</strong>，如聯苯胺（Benzidine）和2-萘胺（2-Naphthylamine）。這些物質被人體吸收後，會被肝臟代謝，產生致癌性的代謝物。這些代謝物隨尿液排出時，會在膀胱內停留，長時間刺激膀胱黏膜，最終導致癌症。
+                    </p>
+                    <p class="text-lg font-semibold text-red-600 mt-5 mb-3">高風險產業</p>
+                    <ul class="list-disc ml-5 space-y-2">
+                        <li><strong>染料製造業：</strong>生產或使用偶氮染料、中間體。</li>
+                        <li><strong>橡膠加工業：</strong>橡膠抗氧化劑和穩定劑。</li>
+                        <li><strong>皮革加工業：</strong>使用特定化學物質進行鞣製。</li>
+                        <li><strong>印刷和顏料製造。</strong></li>
+                    </ul>
+                    <p class="mt-4 border-l-4 border-red-500 pl-3 bg-red-50 p-3 rounded-lg">
+                        <span class="font-bold">重要提醒：</span>職業性膀胱癌的潛伏期極長，通常在首次暴露後數十年（10-40年）才發病，因此定期健康檢查至關重要。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2. 重金屬中毒與腎臟毒性 詳細內容 -->
+            <div id="content-section-2">
+                <h2 class="text-3xl font-bold text-yellow-700 mb-4 border-b pb-2">腎臟毒性：重金屬對腎功能的危害</h2>
+                <div class="text-gray-700 leading-relaxed space-y-4">
+                    <p class="text-lg font-semibold text-yellow-600 mb-3">主要重金屬與損傷類型</p>
+                    <p>
+                        腎臟負責過濾血液和排泄毒素，因此對重金屬毒性特別敏感。長期暴露可能導致腎臟實質損傷，引起慢性腎病（CKD）。
+                    </p>
+                    <ul class="list-disc ml-5 space-y-2">
+                        <li><strong>鎘（Cadmium）：</strong>主要影響腎小管，導致<strong>范可尼症候群</strong>（Fanconi Syndrome）等腎小管功能障礙。</li>
+                        <li><strong>鉛（Lead）：</strong>可導致腎小管間質性腎炎，並可能通過引起高血壓間接損傷腎臟。</li>
+                        <li><strong>汞（Mercury）：</strong>尤其是無機汞，對腎小管有直接毒性作用。</li>
+                    </ul>
+                    <p class="text-lg font-semibold text-yellow-600 mt-5 mb-3">高風險產業</p>
+                    <ul class="list-disc ml-5 space-y-2">
+                        <li><strong>冶煉與採礦業：</strong>重金屬的提煉與加工。</li>
+                        <li><strong>電池製造業：</strong>如鎘鎳電池、鉛酸電池。</li>
+                        <li><strong>焊接與電鍍業：</strong>作業過程中可能吸入金屬煙霧。</li>
+                        <li><strong>回收業：</strong>電子廢棄物處理。</li>
+                    </ul>
+                    <p class="mt-4 border-l-4 border-yellow-500 pl-3 bg-yellow-50 p-3 rounded-lg">
+                        <span class="font-bold">預防重點：</span>嚴格控制工作場所空氣和環境中的重金屬濃度，並定期進行生物監測。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3. 環境與習慣因素 詳細內容 -->
+            <div id="content-section-3">
+                <h2 class="text-3xl font-bold text-blue-700 mb-4 border-b pb-2">環境與習慣因素：間接影響泌尿系統健康</h2>
+                <div class="text-gray-700 leading-relaxed space-y-4">
+                    <p class="text-lg font-semibold text-blue-600 mb-3">生活習慣與泌尿系統的關係</p>
+                    <p>
+                        雖然這些因素不是直接的化學毒物，但長期不良的工作環境和習慣會導致泌尿系統疾病，需要泌尿科介入治療。
+                    </p>
+                    <ul class="list-disc ml-5 space-y-2">
+                        <li><strong>脫水（高溫作業）：</strong>飲水不足，尿液濃縮，極易形成<strong>泌尿道結石（腎結石、輸尿管結石）</strong>。</li>
+                        <li><strong>久坐與憋尿：</strong>長期憋尿會使膀胱壓力過高，增加<strong>泌尿道感染（UTI）</strong>和<strong>慢性骨盆腔疼痛症候群</strong>的風險。</li>
+                        <li><strong>全身震動：</strong>長期操作重型機械，可能與下泌尿道症狀（LUTS）有關。</li>
+                    </ul>
+                    <p class="text-lg font-semibold text-blue-600 mt-5 mb-3">預防建議</p>
+                    <p>
+                        主動設定提醒，確保每小時起身活動、每 2-3 小時排尿一次，並在工作中持續補充水分。
+                    </p>
+                    <p class="mt-4 border-l-4 border-blue-500 pl-3 bg-blue-50 p-3 rounded-lg">
+                        <span class="font-bold">健康守則：</span>「多喝水、不憋尿」是預防此類職業相關泌尿問題的簡單有效方法。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模態視窗 (Modal) 結構 -->
+        <div id="detailModal" class="modal-overlay" onclick="closeModal(event)">
+            <div class="modal-content p-6 sm:p-10">
+                <!-- 關閉按鈕 -->
+                <button class="close-button" onclick="closeModal()">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+                <!-- 內容注入點 -->
+                <div id="modalContentBody">
+                    <!-- 內容將由 JavaScript 注入 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * 開啟模態視窗並載入指定區塊內容
+         * @param {string} sectionId - 對應到內容儲存區的 ID (e.g., 'section-1')
+         */
+        function openModal(sectionId) {
+            const contentSource = document.getElementById(`content-${sectionId}`);
+            const modalBody = document.getElementById('modalContentBody');
+            const modal = document.getElementById('detailModal');
+
+            if (contentSource) {
+                // 將內容從隱藏區塊複製到模態視窗內
+                modalBody.innerHTML = contentSource.innerHTML;
+                
+                // 顯示模態視窗
+                modal.style.display = 'flex';
+                
+                // 阻止背景滾動
+                document.body.style.overflow = 'hidden';
+            } else {
+                console.error(`找不到目標內容 ID: content-${sectionId}`);
+            }
+        }
+
+        /**
+         * 關閉模態視窗
+         * @param {Event} event - 點擊事件 (可選)
+         */
+        function closeModal(event) {
+            // 如果點擊了遮罩層而非內容區，則關閉
+            if (event && event.target.id !== 'detailModal') {
+                // 檢查點擊是否發生在 modal-content 內部
+                const modalContent = document.querySelector('.modal-content');
+                if (modalContent && modalContent.contains(event.target)) {
+                    return; // 如果點擊在內容區內，則不關閉
+                }
+            }
+            
+            const modal = document.getElementById('detailModal');
+            modal.style.display = 'none';
+
+            // 恢復背景滾動
+            document.body.style.overflow = 'auto';
+
+            // 清空內容，避免下次打開時閃爍
+            document.getElementById('modalContentBody').innerHTML = '';
+        }
+    </script>
+
+</body>
+</html>
+
